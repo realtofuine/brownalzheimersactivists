@@ -16,7 +16,7 @@ image: /assets/images/social-share.jpg
 
 # Leave these alone unless the site moves.
 url: ""
-baseurl: ""
+baseurl: "/brownalzheimersactivists"   # the repo name. Set to "" if the site moves to its own *.github.io repo or a custom domain.
 
 plugins:
   - jekyll-seo-tag
