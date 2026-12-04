@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup A: Bold &amp; warm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#221a16; --cream:#fbf5ec; --accent:#b8341b; --accent-dark:#8f2512; --sun:#f2b33d; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Archivo, system-ui, sans-serif; color:var(--ink); background:var(--cream); line-height:1.55; }
+  .mock-note { background:#222; color:#fff; font:13px/1.4 system-ui; padding:8px 14px; text-align:center; }
+  .mock-note mark { background:#fff3a8; }
+  mark.draft { background:#fff3a8; color:inherit; padding:0 2px; }
+  .photo { background:repeating-linear-gradient(45deg,#d9cfc2 0 12px,#e5dccf 12px 24px); display:flex; align-items:flex-end; color:#5a4a3c; font:600 13px/1.3 system-ui; padding:12px; }
+  nav { display:flex; justify-content:space-between; align-items:center; padding:14px 20px; }
+  nav .name { font-weight:800; letter-spacing:-.02em; font-size:18px; }
+  nav a { color:var(--ink); text-decoration:none; margin-left:16px; font-weight:600; font-size:15px; }
+  nav .links { display:none; }
+  @media (min-width:760px){ nav .links{display:block;} }
+
+  .hero { position:relative; min-height:78vh; display:grid; }
+  .hero .photo { position:absolute; inset:0; align-items:flex-start; }
+  .hero .overlay { position:relative; align-self:end; padding:24px 20px 32px; background:linear-gradient(transparent, rgba(30,15,8,.85) 45%); color:#fff; }
+  .hero h1 { font-size:clamp(2.2rem, 8vw, 5rem); line-height:.95; letter-spacing:-.03em; margin:0 0 14px; max-width:14ch; font-weight:800; }
+  .hero p { max-width:46ch; font-size:1.1rem; margin:0 0 20px; }
+  .btn { display:inline-block; background:var(--accent); color:#fff; font-weight:800; font-size:1.15rem; padding:16px 28px; border-radius:4px; text-decoration:none; box-shadow:4px 4px 0 var(--sun); }
+  .btn:hover,.btn:focus-visible { background:var(--accent-dark); }
+
+  .next { background:var(--sun); padding:18px 20px; display:flex; flex-wrap:wrap; gap:4px 24px; align-items:baseline; font-weight:600; }
+  .next strong { font-size:1.3rem; }
+
+  section { padding:56px 20px; max-width:1100px; margin:0 auto; }
+  h2 { font-size:clamp(1.8rem,5vw,2.8rem); letter-spacing:-.02em; line-height:1; margin:0 0 20px; }
+  .homes { display:grid; gap:14px; }
+  @media (min-width:760px){ .homes{ grid-template-columns:1.4fr 1fr; grid-template-rows:220px 220px; } .homes .big{ grid-row:span 2; } }
+  .homes .photo { min-height:200px; }
+  .what p { max-width:60ch; font-size:1.1rem; }
+  .what ul { padding-left:1.1em; font-size:1.1rem; }
+
+  .events { border-top:4px solid var(--ink); }
+  .event { display:grid; grid-template-columns:90px 1fr; gap:16px; padding:18px 0; border-bottom:1px solid #d8ccbc; }
+  .event .date { font-weight:800; color:var(--accent); font-size:1.4rem; line-height:1; }
+
+  .quote { background:var(--accent); color:#fff; padding:56px 20px; }
+  .quote blockquote { margin:0 auto; max-width:800px; font-size:clamp(1.4rem,4vw,2.2rem); font-weight:600; line-height:1.2; }
+  .quote cite { display:block; margin-top:14px; font-size:1rem; font-style:normal; opacity:.9; }
+
+  .join { text-align:center; padding:72px 20px; }
+  footer { padding:24px 20px; font-size:14px; border-top:1px solid #d8ccbc; }
+  footer a { color:var(--ink); }
+</style>
+</head>
+<body>
+<div class="mock-note">MOCKUP A — Bold &amp; warm. Striped boxes = real photo slots. <mark>Highlighted text</mark> = draft copy for you to rewrite.</div>
+
+<nav aria-label="Main">
+  <span class="name">Brown Alzheimer's Activists</span>
+  <span class="links"><a href="#">About</a><a href="#">Events</a><a href="#">Volunteer</a><a href="#">Officers</a></span>
+</nav>
+
+<header class="hero">
+  <!-- TODO: replace with a real, wide, candid photo from a visit or soccer game -->
+  <div class="photo" role="img" aria-label="TODO: alt text for hero photo">PHOTO: big candid group shot (visit, game, or event)</div>
+  <div class="overlay">
+    <h1><mark class="draft" style="background:transparent;color:#fff;border-bottom:4px solid var(--sun)">Every week we go hang out at three care homes.</mark></h1>
+    <p><mark class="draft" style="background:none;color:#fff;border-bottom:2px dashed var(--sun)">Wingate East Side, Wingate Blackstone, and Hattie Ide Chaffee. We also run soccer fundraisers and awareness events. [one line in your voice]</mark></p>
+    <a class="btn" href="#">Join the club →</a>
+  </div>
+</header>
+
+<div class="next" role="region" aria-label="Next meeting">
+  <span>NEXT MEETING</span>
+  <strong>[Day, Date] · [Time]</strong>
+  <span>[Room / building]</span>
+</div>
+
+<section class="what">
+  <h2>What we actually do</h2>
+  <div class="homes">
+    <div class="photo big" role="img" aria-label="TODO">PHOTO: a visit (facility-approved)</div>
+    <div class="photo" role="img" aria-label="TODO">PHOTO: soccer fundraiser</div>
+    <div class="photo" role="img" aria-label="TODO">PHOTO: awareness event</div>
+  </div>
+  <ul>
+    <li><strong>Weekly visits</strong> to Wingate East Side, Wingate Blackstone, and Hattie Ide Chaffee. <mark class="draft">[what a visit is actually like: games? music? just talking?]</mark></li>
+    <li><strong>Fundraisers</strong> like soccer games. <mark class="draft">[where the money goes]</mark></li>
+    <li><strong>Awareness events</strong> with the Alzheimer's Association. <mark class="draft">[an example]</mark></li>
+  </ul>
+</section>
+
+<section class="events">
+  <h2>Coming up</h2>
+  <div class="event"><div class="date">[MMM DD]</div><div><strong>[Event name]</strong><br>[Place] · [one funny/specific line]</div></div>
+  <div class="event"><div class="date">[MMM DD]</div><div><strong>[Event name]</strong><br>[Place] · [one line]</div></div>
+  <p><a href="#">All events →</a></p>
+</section>
+
+<div class="quote">
+  <blockquote>
+    <!-- TODO: real member quote, with permission -->
+    “[A real member's answer to 'why did you join?']”
+    <cite>— [First name + last initial], [class year]</cite>
+  </blockquote>
+</div>
+
+<div class="join">
+  <h2>Come to one meeting.</h2>
+  <p><mark class="draft">[No commitment line, in your voice]</mark></p>
+  <a class="btn" href="#">Join the club →</a>
+</div>
+
+<footer>
+  We volunteer with the Alzheimer's Association. Looking for help or information? Visit <a href="https://www.alz.org">alz.org</a> or call their 24/7 Helpline.
+</footer>
+</body>
+</html>

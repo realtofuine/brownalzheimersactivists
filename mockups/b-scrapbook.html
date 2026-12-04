@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup B: Scrapbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#2a2420; --paper:#f4efe6; --red:#a8322a; --blue:#2f4b7c; --note:#fde98a; --note2:#f9c6b4; --note3:#cfe3c4; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Work Sans", system-ui, sans-serif; color:var(--ink); line-height:1.55;
+    background-color:var(--paper);
+    background-image:radial-gradient(rgba(0,0,0,.035) 1px, transparent 1px); background-size:6px 6px; }
+  .mock-note { background:#222; color:#fff; font:13px/1.4 system-ui; padding:8px 14px; text-align:center; }
+  mark.draft { background:#fff3a8; color:inherit; padding:0 2px; }
+  .hand { font-family:Caveat, cursive; font-weight:600; }
+  .photo { background:repeating-linear-gradient(45deg,#cfc6b8 0 10px,#dcd4c7 10px 20px); display:flex; align-items:flex-end; color:#4c4237; font:600 12px/1.3 system-ui; padding:10px; aspect-ratio:4/3; }
+
+  nav { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; padding:16px 20px; gap:8px; }
+  nav .name { font-weight:700; font-size:17px; }
+  nav a { color:var(--ink); margin-left:14px; font-weight:600; font-size:15px; }
+
+  main { max-width:1100px; margin:0 auto; padding:0 20px; }
+  .intro { display:grid; gap:28px; padding:24px 0 40px; }
+  @media (min-width:800px){ .intro{ grid-template-columns:1.1fr 1fr; align-items:center; } }
+  h1 { font-size:clamp(2rem,6vw,3.4rem); line-height:1.05; margin:0 0 12px; letter-spacing:-.02em; }
+  h1 .hand { color:var(--red); font-size:1.15em; display:inline-block; transform:rotate(-2deg); }
+  .intro p { font-size:1.1rem; max-width:44ch; }
+  .btn { display:inline-block; background:var(--red); color:#fff; font-weight:700; font-size:1.1rem; padding:14px 24px; text-decoration:none; border-radius:3px; }
+  .btn:hover,.btn:focus-visible { background:#82241e; }
+  .btn + .hand { margin-left:10px; color:var(--blue); font-size:1.4rem; }
+
+  .polaroid { background:#fff; padding:10px 10px 14px; box-shadow:0 2px 6px rgba(0,0,0,.18); position:relative; }
+  .polaroid figcaption { font-family:Caveat, cursive; font-size:1.35rem; text-align:center; margin-top:6px; }
+  .polaroid::before { content:""; position:absolute; top:-12px; left:50%; width:90px; height:24px; transform:translateX(-50%) rotate(-3deg); background:rgba(240,220,160,.75); }
+  .stack { position:relative; min-height:340px; }
+  .stack .polaroid { position:absolute; width:62%; }
+  .stack .p1 { left:0; top:20px; transform:rotate(-4deg); }
+  .stack .p2 { right:0; top:0; transform:rotate(3deg); width:55%; }
+  .stack .p3 { left:22%; top:170px; transform:rotate(1deg); width:50%; }
+  figure { margin:0; }
+
+  h2 { font-size:clamp(1.6rem,4.5vw,2.4rem); margin:0 0 16px; letter-spacing:-.01em; }
+  .what { padding:40px 0; }
+  .what .cols { display:grid; gap:22px; }
+  @media (min-width:800px){ .what .cols{ grid-template-columns:2fr 1fr; } }
+  .what ul { font-size:1.08rem; padding-left:1.1em; }
+  .what li { margin-bottom:10px; }
+  .margin-note { font-family:Caveat, cursive; font-size:1.5rem; color:var(--blue); transform:rotate(-2deg); align-self:start; border-left:3px solid var(--blue); padding-left:12px; }
+
+  .board { padding:40px 0; }
+  .notes { display:flex; flex-wrap:wrap; gap:22px; }
+  .sticky { background:var(--note); width:min(100%, 230px); min-height:190px; padding:18px 16px; box-shadow:2px 4px 8px rgba(0,0,0,.15); }
+  .sticky:nth-child(2){ background:var(--note2); transform:rotate(2deg); }
+  .sticky:nth-child(1){ transform:rotate(-1.5deg); }
+  .sticky:nth-child(3){ background:var(--note3); transform:rotate(-.5deg); }
+  .sticky .when { font-family:Caveat, cursive; font-size:1.7rem; line-height:1; }
+  .sticky strong { display:block; margin:8px 0 4px; font-size:1.05rem; }
+  .next { display:inline-block; background:#fff; border:2px dashed var(--ink); padding:14px 18px; margin:8px 0 26px; font-weight:600; }
+
+  .wall { padding:40px 0; }
+  .wall-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+  @media (min-width:800px){ .wall-grid{ grid-template-columns:repeat(4,1fr); } }
+  .wall-grid .polaroid:nth-child(odd){ transform:rotate(-2deg); }
+  .wall-grid .polaroid:nth-child(even){ transform:rotate(1.5deg); margin-top:18px; }
+  .wall-grid .polaroid:nth-child(3){ grid-column:span 2; }
+
+  .quote { padding:40px 0; max-width:700px; }
+  .quote blockquote { margin:0; font-size:1.4rem; line-height:1.35; }
+  .quote cite { font-family:Caveat, cursive; font-size:1.5rem; font-style:normal; display:block; margin-top:8px; color:var(--red); }
+
+  .join { text-align:center; padding:50px 0 70px; }
+  footer { padding:24px 20px; font-size:14px; border-top:1px dashed #b5aa9a; max-width:1100px; margin:0 auto; }
+  footer a { color:var(--ink); }
+</style>
+</head>
+<body>
+<div class="mock-note">MOCKUP B — Scrapbook. Striped boxes = real photo slots. Highlighted text = draft copy for you to rewrite.</div>
+
+<nav aria-label="Main">
+  <span class="name">Brown Alzheimer's Activists</span>
+  <span><a href="#">About</a><a href="#">Events</a><a href="#">Volunteer</a><a href="#">Officers</a></span>
+</nav>
+
+<main>
+  <section class="intro">
+    <div>
+      <h1>We visit three care homes <span class="hand">every week.</span></h1>
+      <p><mark class="draft">Wingate East Side, Wingate Blackstone, and Hattie Ide Chaffee. Also soccer fundraisers, awareness events, and [the real fun stuff — your words].</mark></p>
+      <a class="btn" href="#">Join the club</a><span class="hand">← takes 30 sec</span><!-- TODO: confirm this is true once the Google Group flow is set up -->
+    </div>
+    <div class="stack" aria-label="Photos">
+      <figure class="polaroid p1"><div class="photo" role="img" aria-label="TODO">PHOTO</div><figcaption>[caption]</figcaption></figure>
+      <figure class="polaroid p2"><div class="photo" role="img" aria-label="TODO">PHOTO</div><figcaption>[caption]</figcaption></figure>
+      <figure class="polaroid p3"><div class="photo" role="img" aria-label="TODO">PHOTO</div><figcaption>[caption]</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="what">
+    <h2>What we actually do</h2>
+    <div class="cols">
+      <ul>
+        <li><strong>Weekly visits.</strong> <mark class="draft">[What a visit is actually like]</mark></li>
+        <li><strong>Soccer game fundraisers.</strong> <mark class="draft">[Who plays, where money goes]</mark></li>
+        <li><strong>Awareness events</strong> with the Alzheimer's Association. <mark class="draft">[Example]</mark></li>
+      </ul>
+      <p class="margin-note">[a handwritten aside, e.g. an inside joke or tip for first-timers]</p>
+    </div>
+  </section>
+
+  <section class="board">
+    <h2>On the fridge</h2>
+    <div class="next"><span class="hand" style="font-size:1.4rem">Next meeting:</span> [Day, Date] · [Time] · [Room]</div>
+    <div class="notes">
+      <div class="sticky"><div class="when">[Sat 3/14]</div><strong>[Event name]</strong>[Place]<br>[one line]</div>
+      <div class="sticky"><div class="when">[date]</div><strong>[Event name]</strong>[Place]<br>[one line]</div>
+      <div class="sticky"><div class="when">[date]</div><strong>[Event name]</strong>[Place]<br>[one line]</div>
+    </div>
+  </section>
+
+  <section class="wall">
+    <h2>Photo wall</h2>
+    <div class="wall-grid">
+      <figure class="polaroid"><div class="photo" role="img" aria-label="TODO">PHOTO</div><figcaption>[caption]</figcaption></figure>
+      <figure class="polaroid"><div class="photo" role="img" aria-label="TODO">PHOTO</div><figcaption>[caption]</figcaption></figure>
+      <figure class="polaroid"><div class="photo" role="img" aria-label="TODO" style="aspect-ratio:8/3">WIDE PHOTO</div><figcaption>[caption]</figcaption></figure>
+      <figure class="polaroid"><div class="photo" role="img" aria-label="TODO">PHOTO</div><figcaption>[caption]</figcaption></figure>
+      <figure class="polaroid"><div class="photo" role="img" aria-label="TODO">PHOTO</div><figcaption>[caption]</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="quote">
+    <blockquote>“[A real member's answer to 'why did you join?']”<cite>— [First name + last initial]</cite></blockquote>
+  </section>
+
+  <section class="join">
+    <h2>Come to one meeting.</h2>
+    <a class="btn" href="#">Join the club</a>
+  </section>
+</main>
+
+<footer>
+  We volunteer with the Alzheimer's Association. Looking for help or information? Visit <a href="https://www.alz.org">alz.org</a>.
+</footer>
+</body>
+</html>

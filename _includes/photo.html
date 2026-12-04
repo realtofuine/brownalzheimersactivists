@@ -1,0 +1,11 @@
+{%- comment -%}
+  Shows a photo, or a striped placeholder box if no photo has been added yet.
+  Usage: {% include photo.html src=... alt=... label=... %}
+{%- endcomment -%}
+{%- if include.src and include.src != "" -%}
+  <img class="photo {{ include.class }}" src="{{ include.src | relative_url }}" alt="{{ include.alt | escape }}" loading="lazy" decoding="async">
+{%- else -%}
+  <div class="photo photo--empty {{ include.class }}" role="img" aria-label="Photo coming soon">
+    <span>{{ include.label | default: "Photo coming soon" }}</span>
+  </div>
+{%- endif -%}

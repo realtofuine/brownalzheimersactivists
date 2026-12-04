@@ -1,0 +1,21 @@
+# ------------------------------------------------------------------
+# EVENTS — the homepage shows the next few upcoming ones automatically.
+# Past events drop off the homepage on their own (and will appear on the
+# Events page later).
+#
+# To add an event: copy one block (from "- title" down to "description"),
+# paste it at the bottom, and change the words. Keep the same indentation.
+# Dates must look like 2026-03-14 (year-month-day).
+# ------------------------------------------------------------------
+
+- title: "[TODO: Event name]"
+  date: 2027-01-31
+  time: "[TODO: time]"
+  place: "[TODO: place]"
+  description: "[TODO: one specific line about it]"
+
+- title: "[TODO: Event name]"
+  date: 2027-02-14
+  time: "[TODO: time]"
+  place: "[TODO: place]"
+  description: "[TODO: one specific line about it]"

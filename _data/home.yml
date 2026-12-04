@@ -1,0 +1,54 @@
+# ------------------------------------------------------------------
+# HOMEPAGE WORDS AND PHOTOS
+# Change the text inside the quotes. Keep the quotes.
+#
+# Photos: upload the image to the assets/images folder, then put its path
+# below, e.g.  src: "/assets/images/visit-fall-2026.jpg"
+# Leave src empty ("") and a gray placeholder box shows instead.
+# Every photo needs "alt" text: one sentence describing it for people
+# using screen readers, e.g. "Three members playing cards with a resident."
+# Only use photos the people in them have approved (and, for care-home
+# visits, the facility has approved). See EDITING.md.
+# ------------------------------------------------------------------
+
+kicker: "A student club at Brown"
+
+# Big headline. The part in "headline_accent" shows in purple italics.
+headline: "Three care homes. Every week."
+headline_accent: "[TODO: a short third phrase]"
+
+intro: "[TODO: 1–2 sentences in your own voice. Facts to work in: we visit Wingate East Side, Wingate Blackstone, and Hattie Ide Chaffee every week, and raise money and awareness the rest of the time.]"
+
+hero_photo:
+  src: ""
+  alt: "[TODO: describe the photo]"
+  caption: "[TODO: who, where, when]"
+
+what_heading: "What we do"
+
+what_we_do:
+  - title: "Weekly visits"
+    text: "[TODO: what a visit actually looks like]"
+  - title: "Soccer fundraisers"
+    text: "[TODO: who plays, where the money goes]"
+  - title: "Awareness events"
+    text: "[TODO: an example, with the Alzheimer's Association]"
+
+what_photos:
+  - src: ""
+    alt: "[TODO]"
+    label: "Photo of a visit (facility-approved)"
+  - src: ""
+    alt: "[TODO]"
+    label: "Photo of a soccer fundraiser"
+  - src: ""
+    alt: "[TODO]"
+    label: "Photo of an awareness event"
+
+quote:
+  text: "[TODO: a real member's answer to 'why did you join?', used with their permission]"
+  name: "[TODO: First name + last initial]"
+  year: "[TODO: class year]"
+
+join_heading: "Come to one meeting."
+join_text: "[TODO: one line, e.g. what a first-timer should expect]"
