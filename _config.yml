@@ -1,0 +1,30 @@
+# ------------------------------------------------------------------
+# Site settings. Most people never need to touch this file.
+# After changing this file, the site takes a minute or two to update.
+# ------------------------------------------------------------------
+
+title: Brown Alzheimer's Activists
+# Shown in Google results and link previews (iMessage, Instagram, etc.)
+description: "[TODO: one-sentence description of the club for Google and link previews]"
+
+# Link for every "Join the club" button. TODO: paste the Google Group join link here.
+join_url: "#"
+
+# Picture used when someone shares a link to the site (1200 x 630 px works best).
+# TODO: add a real photo at this path.
+image: /assets/images/social-share.jpg
+
+# Leave these alone unless the site moves.
+url: ""
+baseurl: ""
+
+plugins:
+  - jekyll-seo-tag
+
+exclude:
+  - README.md
+  - EDITING.md
+  - TODO-CONTENT.md
+  - mockups
+  - Gemfile
+  - Gemfile.lock

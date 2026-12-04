@@ -1,0 +1,89 @@
+---
+layout: default
+---
+{%- comment -%}
+  The words and photos on this page live in _data/home.yml,
+  the next meeting in _data/meeting.yml, and events in _data/events.yml.
+  You shouldn't need to edit this file to update the homepage.
+{%- endcomment -%}
+{%- assign home = site.data.home -%}
+{%- assign meeting = site.data.meeting -%}
+
+<section class="lede wrap">
+  <div class="lede__text">
+    <p class="kicker">{{ home.kicker }}</p>
+    <h1>{{ home.headline }} {% if home.headline_accent != "" %}<em>{{ home.headline_accent }}</em>{% endif %}</h1>
+    <p class="lede__intro">{{ home.intro }}</p>
+    <a class="btn" href="{{ site.join_url }}">Join the club</a>
+  </div>
+  <figure class="lede__photo">
+    {% include photo.html src=home.hero_photo.src alt=home.hero_photo.alt label="Photo: one strong, tall, candid shot" %}
+    {% if home.hero_photo.caption != "" %}<figcaption>{{ home.hero_photo.caption }}</figcaption>{% endif %}
+  </figure>
+</section>
+
+<section class="next wrap" aria-labelledby="next-heading">
+  <h2 class="kicker" id="next-heading">Next meeting</h2>
+  <div>
+    <p class="next__when">{{ meeting.when }}</p>
+    <p class="next__where">{{ meeting.where }}{% if meeting.what != "" %} · {{ meeting.what }}{% endif %}</p>
+  </div>
+</section>
+
+<section class="what wrap" aria-labelledby="what-heading">
+  <div>
+    <h2 id="what-heading">{{ home.what_heading }}</h2>
+    {% for item in home.what_we_do %}
+    <div class="what__item">
+      <h3>{{ item.title }}</h3>
+      <p>{{ item.text }}</p>
+    </div>
+    {% endfor %}
+    <p class="what__more"><a href="{{ '/about/' | relative_url }}">More about us →</a></p>
+  </div>
+  <div class="what__photos">
+    {% for p in home.what_photos %}
+      {% include photo.html src=p.src alt=p.alt label=p.label %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="events wrap" aria-labelledby="events-heading">
+  <p class="kicker">Coming up</p>
+  <h2 id="events-heading" class="visually-hidden">Upcoming events</h2>
+  {%- assign today = site.time | date: "%Y-%m-%d" -%}
+  {%- assign events = site.data.events | sort: "date" -%}
+  {%- assign shown = 0 -%}
+  <ol class="event-list">
+    {%- for e in events -%}
+      {%- assign d = e.date | date: "%Y-%m-%d" -%}
+      {%- if d >= today and shown < 3 -%}
+        {%- assign shown = shown | plus: 1 -%}
+        <li class="event" data-date="{{ d }}">
+          <time datetime="{{ d }}">{{ e.date | date: "%b %-d" }}</time>
+          <div>
+            <h3>{{ e.title }}</h3>
+            <p>{{ e.place }}{% if e.time and e.time != "" %} · {{ e.time }}{% endif %}{% if e.description and e.description != "" %}<br>{{ e.description }}{% endif %}</p>
+          </div>
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ol>
+  <p class="events__empty" {% if shown > 0 %}hidden{% endif %}>Nothing on the calendar yet. Check back soon, or come to the next meeting.</p>
+  <p><a href="{{ '/events/' | relative_url }}">All events →</a></p>
+</section>
+
+{% if home.quote.text != "" %}
+<section class="pull wrap">
+  <blockquote>
+    <p>“{{ home.quote.text }}”</p>
+    <footer>{{ home.quote.name }}{% if home.quote.year != "" %}, {{ home.quote.year }}{% endif %}</footer>
+  </blockquote>
+</section>
+{% endif %}
+
+<section class="join wrap" aria-labelledby="join-heading">
+  <h2 id="join-heading">{{ home.join_heading }}</h2>
+  {% if home.join_text != "" %}<p>{{ home.join_text }}</p>{% endif %}
+  <a class="btn" href="{{ site.join_url }}">Join the club</a>
+</section>

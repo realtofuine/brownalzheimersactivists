@@ -1,0 +1,115 @@
+/* ------------------------------------------------------------------
+   Brown Alzheimer's Activists: site styles
+   To change the club color everywhere, edit --purple below.
+   ------------------------------------------------------------------ */
+
+:root {
+  --purple: #4a2c6e;       /* club color: buttons, links, accents */
+  --purple-dark: #331d4e;  /* hover color for buttons */
+  --ink: #1c1a1f;          /* main text */
+  --muted: #57535c;        /* secondary text (still passes contrast) */
+  --line: #e4e0e6;         /* thin dividing lines */
+  --bg: #fdfcfa;           /* page background: warm off-white */
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--sans); font-size: 17px; line-height: 1.6; color: var(--ink); background: var(--bg); }
+img { max-width: 100%; display: block; }
+a { color: var(--purple); text-underline-offset: 3px; }
+a:hover { color: var(--purple-dark); }
+:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.1; margin: 0 0 .5em; }
+p { margin: 0 0 1em; }
+figure { margin: 0; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: 22px; padding-right: 22px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: #fff; padding: 8px 14px; z-index: 10; }
+.skip:focus { left: 8px; }
+
+.kicker { font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--purple); margin: 0 0 10px; }
+
+.btn { display: inline-block; background: var(--purple); color: #fff; font-weight: 600; text-decoration: none; padding: 14px 28px; margin-top: 6px; }
+.btn:hover, .btn:focus-visible { background: var(--purple-dark); color: #fff; }
+
+/* Photos and empty photo slots */
+.photo { width: 100%; height: 100%; object-fit: cover; }
+.photo--empty { display: flex; align-items: flex-end; padding: 10px; min-height: 160px;
+  background: repeating-linear-gradient(45deg, #e3dfe4 0 10px, #ece9ed 10px 20px);
+  color: var(--muted); font-size: 12px; font-weight: 600; }
+
+/* Header */
+.site-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 24px; padding-top: 18px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.wordmark { display: flex; align-items: baseline; gap: 10px; color: var(--ink); text-decoration: none; }
+.wordmark__baa { font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 1.5rem; color: var(--purple); }
+.wordmark__name { font-family: var(--serif); font-weight: 600; font-size: 1.15rem; }
+.site-header ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.site-header nav a { color: var(--ink); text-decoration: none; font-size: 15px; padding: 6px 0; display: inline-block; }
+.site-header nav a:hover, .site-header nav a:focus-visible { color: var(--purple); text-decoration: underline; }
+
+/* Sections */
+main section { padding-top: 52px; padding-bottom: 52px; }
+main section + section { border-top: 1px solid var(--line); }
+h2 { font-size: clamp(1.8rem, 4.5vw, 2.6rem); }
+
+/* Opening section: deliberately lopsided (wider text column, tall photo) */
+main .lede { display: grid; gap: 30px; padding-top: 36px; }
+.lede h1 { font-size: clamp(2.3rem, 6.5vw, 4.4rem); line-height: 1.04; letter-spacing: -.02em; margin-bottom: 22px; }
+.lede h1 em { color: var(--purple); }
+.lede__intro { color: var(--muted); font-size: 1.12rem; max-width: 40ch; }
+.lede__photo .photo { aspect-ratio: 4 / 5; height: auto; }
+.lede__photo figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+/* Next meeting */
+.next { display: grid; gap: 4px; }
+.next__when { font-family: var(--serif); font-size: clamp(1.5rem, 4vw, 2.2rem); line-height: 1.2; margin-bottom: 4px; }
+.next__where { color: var(--muted); margin: 0; }
+
+/* What we do */
+.what { display: grid; gap: 36px; }
+.what__item { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.what__item h3 { font-weight: 600; font-size: 1.3rem; margin-bottom: 4px; }
+.what__item p { color: var(--muted); margin: 0; }
+.what__more { margin-top: 20px; }
+.what__photos { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+.what__photos > :first-child { grid-row: span 2; min-height: 320px; }
+.what__photos > * { min-height: 154px; }
+
+/* Events */
+.event-list { list-style: none; margin: 0 0 18px; padding: 0; }
+.event { display: grid; grid-template-columns: 90px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.event time { font-family: var(--serif); font-size: 1.25rem; color: var(--purple); line-height: 1.3; }
+.event h3 { font-family: var(--sans); font-weight: 600; font-size: 1rem; margin: 0 0 2px; line-height: 1.4; }
+.event p { color: var(--muted); margin: 0; }
+.events__empty { color: var(--muted); }
+
+/* Member quote: pushed to the right on wide screens */
+.pull { padding-top: 72px !important; padding-bottom: 72px !important; }
+.pull blockquote { margin: 0; max-width: 26ch; }
+.pull blockquote p { font-family: var(--serif); font-size: clamp(1.6rem, 4.5vw, 2.6rem); line-height: 1.2; margin-bottom: 14px; }
+.pull footer { color: var(--muted); font-size: 15px; }
+
+.join { padding-bottom: 90px !important; }
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--line); padding: 28px 0 44px; font-size: 14px; color: var(--muted); }
+.site-footer p { max-width: 70ch; }
+.site-footer__small { margin: 0; }
+
+/* Wider screens */
+@media (min-width: 860px) {
+  main .lede { grid-template-columns: 7fr 5fr; gap: 56px; padding-top: 88px; padding-bottom: 64px; }
+  .next { grid-template-columns: 3fr 9fr; }
+  .what { grid-template-columns: 5fr 7fr; }
+  .events { display: grid; grid-template-columns: 3fr 9fr; column-gap: 0; }
+  .events > :not(.kicker) { grid-column: 2; }
+  .event { grid-template-columns: 130px 1fr; }
+  .pull blockquote { margin-left: auto; margin-right: 8%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; }
+}

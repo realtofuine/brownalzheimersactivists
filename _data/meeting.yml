@@ -1,0 +1,8 @@
+# ------------------------------------------------------------------
+# NEXT MEETING — shown near the top of the homepage.
+# Update this after every meeting. Keep the quotes around each value.
+# ------------------------------------------------------------------
+
+when: "[TODO: Day, Month Date at Time]"      # e.g. "Tuesday, February 3 at 7pm"
+where: "[TODO: Room, Building]"              # e.g. "Room 201, Smith-Buonanno"
+what: "[TODO: one line on what happens at this meeting]"
