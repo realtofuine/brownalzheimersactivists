@@ -13,3 +13,32 @@
     if (empty) empty.hidden = false;
   }
 })();
+
+// Phone menu: shows the "Menu" button and opens/closes the list of links.
+(function () {
+  var header = document.querySelector('.site-header');
+  var button = header && header.querySelector('.menu-toggle');
+  var menu = document.getElementById('site-menu');
+  if (!button || !menu) return;
+  button.hidden = false;
+  header.classList.add('has-menu-toggle');
+
+  function setOpen(open) {
+    button.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menu.classList.toggle('is-open', open);
+  }
+  button.addEventListener('click', function () {
+    setOpen(button.getAttribute('aria-expanded') !== 'true');
+  });
+  // Escape closes the menu and puts focus back on the button.
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menu.classList.contains('is-open')) {
+      setOpen(false);
+      button.focus();
+    }
+  });
+  // Clicking anywhere outside the header closes it.
+  document.addEventListener('click', function (e) {
+    if (!header.contains(e.target)) setOpen(false);
+  });
+})();

@@ -1,12 +1,19 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header wrap">
   <a class="wordmark" href="{{ '/' | relative_url }}">
-    <!-- TODO: swap in the sheep logo once the club has one -->
-    <span class="wordmark__baa" aria-hidden="true">BAA</span>
-    <span class="wordmark__name">Brown Alzheimer's Activists</span>
+    <img class="wordmark__logo" src="{{ '/assets/images/logo-header.png' | relative_url }}" alt="" width="56" height="56">
+    <!-- The club name shrinks to "BAA" on small screens. Each word is split
+         into its first letter and the rest, so the rest can slide away. -->
+    <span class="visually-hidden">Brown Alzheimer's Activists</span>
+    <span class="wordmark__name" aria-hidden="true">B<span class="wordmark__rest">rown&nbsp;</span>A<span class="wordmark__rest">lzheimer's&nbsp;</span>A<span class="wordmark__rest">ctivists</span></span>
   </a>
   <nav aria-label="Main">
-    <ul>
+    <!-- On phones this button opens and closes the menu (see assets/js/site.js). -->
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" hidden>
+      <span class="menu-toggle__icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Menu</span>
+    </button>
+    <ul id="site-menu">
       <li><a href="{{ '/about/' | relative_url }}">About</a></li>
       <li><a href="{{ '/events/' | relative_url }}">Events</a></li>
       <li><a href="{{ '/volunteer/' | relative_url }}">Volunteer</a></li>

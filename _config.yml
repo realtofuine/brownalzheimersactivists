@@ -18,6 +18,10 @@ image: /assets/images/social-share.jpg
 url: ""
 baseurl: "/brownalzheimersactivists"   # the repo name. Set to "" if the site moves to its own *.github.io repo or a custom domain.
 
+# Don't remove: turns off GitHub's default theme, whose stylesheet would
+# otherwise overwrite ours (assets/css/style.css) and unstyle the site.
+theme: null
+
 plugins:
   - jekyll-seo-tag
 
