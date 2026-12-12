@@ -22,8 +22,8 @@ Tick items off as you go. Where each one lives is in parentheses.
 - [ ] Google Group join link for every "Join the club" button (`_config.yml` → `join_url`)
 - [ ] One-sentence site description for Google/link previews (`_config.yml` → `description`)
 - [ ] Link-preview photo, 1200 × 630 px, at `assets/images/social-share.jpg`
-- [ ] Sheep logo (BAA) — replaces the "BAA" text in the top-left (`_includes/header.html`)
-- [ ] Confirm the exact club purple, if there is one (`assets/css/style.css` → `--purple`, currently `#4a2c6e`)
+- [x] Club logo (brain badge) in the header, recolored to the site purple. Full-size files for printing and social media are in `assets/images/logo/`.
+- [ ] Confirm the exact club purple, if there is one (`assets/css/style.css` → `--purple`, currently `#4a2c6e`). The logo files use the same color, so if it changes, ask for the logo to be re-exported.
 
 ## Later pages (not built yet)
 - [ ] About: origin story, what we do, the Alzheimer's Association partnership
